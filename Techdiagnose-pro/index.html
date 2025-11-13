@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechDiagnose Pro - Diagnóstico de Hardware</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--gray);
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        
+        /* Features */
+        .features {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: var(--secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            background: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-icon i {
+            font-size: 1.5rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .feature-card p {
+            color: var(--secondary);
+        }
+        
+        /* Diagnostic Tool */
+        .diagnostic-tool {
+            background: white;
+            padding: 4rem 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .tool-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        .step h3 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .option-card {
+            background: var(--light);
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option-card:hover {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .option-card.selected {
+            background: #dbeafe;
+            border-color: var(--primary);
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        /* Knowledge Base */
+        .knowledge-base {
+            padding: 4rem 0;
+        }
+        
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        
+        .category {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .category.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .article-img {
+            height: 160px;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .article-content {
+            padding: 1.5rem;
+        }
+        
+        .article-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .article-content p {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #334155;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tools"></i>
+                    <span>TechDiagnose Pro</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#diagnostic">Diagnóstico</a></li>
+                        <li><a href="#knowledge">Base de Conhecimento</a></li>
+                        <li><a href="#community">Comunidade</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Entrar</button>
+                    <button class="btn btn-primary">Cadastrar</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Diagnóstico Inteligente de Hardware</h1>
+            <p>Identifique problemas no seu computador com nossa ferramenta especializada e acesse uma base de conhecimento colaborativa atualizada.</p>
+            <div class="search-box">
+                <input type="text" placeholder="Descreva o problema que está enfrentando...">
+                <button class="btn btn-primary">Buscar Solução</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Como a Plataforma Funciona</h2>
+                <p>Utilizamos tecnologia avançada e conhecimento coletivo para diagnosticar problemas de hardware</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Diagnóstico Inteligente</h3>
+                    <p>Nosso sistema faz perguntas direcionadas para identificar a causa raiz do problema no seu hardware.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Base de Conhecimento</h3>
+                    <p>Acesse milhares de artigos, tutoriais e soluções verificadas pela comunidade técnica.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Comunidade Colaborativa</h3>
+                    <p>Compartilhe experiências, ajude outros usuários e mantenha a base atualizada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagnostic Tool -->
+    <section class="diagnostic-tool" id="diagnostic">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ferramenta de Diagnóstico</h2>
+                <p>Responda algumas perguntas para identificar o problema no seu hardware</p>
+            </div>
+            <div class="tool-container">
+                <div class="step active" id="step1">
+                    <h3>Qual componente está apresentando problemas?</h3>
+                    <div class="options-grid">
+                        <div class="option-card" data-value="cpu">
+                            <i class="fas fa-microchip fa-2x"></i>
+                            <p>Processador (CPU)</p>
+                        </div>
+                        <div class="option-card" data-value="gpu">
+                            <i class="fas fa-desktop fa-2x"></i>
+                            <p>Placa de Vídeo (GPU)</p>
+                        </div>
+                        <div class="option-card" data-value="ram">
+                            <i class="fas fa-memory fa-2x"></i>
+                            <p>Memória RAM</p>
+                        </div>
+                        <div class="option-card" data-value="storage">
+                            <i class="fas fa-hdd fa-2x"></i>
+                            <p>Armazenamento</p>
+                        </div>
+                        <div class="option-card" data-value="motherboard">
+                            <i class="fas fa-project-diagram fa-2x"></i>
+                            <p>Placa-mãe</p>
+                        </div>
+                        <div class="option-card" data-value="psu">
+                            <i class="fas fa-bolt fa-2x"></i>
+                            <p>Fonte de Alimentação</p>
+                        </div>
+                    </div>
+                    <div class="navigation-buttons">
+                        <button class="btn" disabled>Anterior</button>
+                        <button class="btn btn-primary" id="next1">Próximo</button>
+                    </div>
+                </div>
+                
+                <div class="step" id="step2">
+                    <h3>Quais sintomas você está observando?</h3>
+                    <div class="options-grid">
+                        <div class="option-card" data-value="no-power">
+                            <i class="fas fa-power-off fa-2x"></i>
+                            <p>Não liga</p>
+                        </div>
+                        <div class="option-card" data-value="overheating">
+                            <i class="fas fa-thermometer-full fa-2x"></i>
+                            <p>Superaquecimento</p>
+                        </div>
+                        <div class="option-card" data-value="bsod">
+                            <i class="fas fa-exclamation-triangle fa-2x"></i>
+                            <p>Tela azul/erros</p>
+                        </div>
+                        <div class="option-card" data-value="performance">
+                            <i class="fas fa-tachometer-alt fa-2x"></i>
+                            <p>Desempenho lento</p>
+                        </div>
+                        <div class="option-card" data-value="noise">
+                            <i class="fas fa-volume-up fa-2x"></i>
+                            <p>Barulhos estranhos</p>
+                        </div>
+                        <div class="option-card" data-value="other">
+                            <i class="fas fa-question fa-2x"></i>
+                            <p>Outro problema</p>
+                        </div>
+                    </div>
+                    <div class="navigation-buttons">
+                        <button class="btn" id="prev2">Anterior</button>
+                        <button class="btn btn-primary" id="next2">Próximo</button>
+                    </div>
+                </div>
+                
+                <div class="step" id="step3">
+                    <h3>Resultado do Diagnóstico</h3>
+                    <div id="diagnosis-result">
+                        <!-- Resultado será inserido aqui via JavaScript -->
+                    </div>
+                    <div class="navigation-buttons">
+                        <button class="btn" id="prev3">Anterior</button>
+                        <button class="btn btn-primary" id="restart">Novo Diagnóstico</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Base -->
+    <section class="knowledge-base" id="knowledge">
+        <div class="container">
+            <div class="section-title">
+                <h2>Base de Conhecimento</h2>
+                <p>Artigos e tutoriais para resolver problemas comuns de hardware</p>
+            </div>
+            <div class="categories">
+                <div class="category active">Todos</div>
+                <div class="category">Processadores</div>
+                <div class="category">Placas de Vídeo</div>
+                <div class="category">Memória RAM</div>
+                <div class="category">Armazenamento</div>
+                <div class="category">Placas-mãe</div>
+                <div class="category">Fontes</div>
+            </div>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-img">
+                        <i class="fas fa-thermometer-full"></i>
+                    </div>
+                    <div class="article-content">
+                        <h3>Como identificar superaquecimento da CPU</h3>
+                        <p>Aprenda a monitorar temperaturas e resolver problemas de superaquecimento no processador.</p>
+                        <div class="article-meta">
+                            <span>Por: João Silva</span>
+                            <span>15/05/2023</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-img">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="article-content">
+                        <h3>Otimização de memória RAM</h3>
+                        <p>Descubra como diagnosticar e resolver problemas de desempenho relacionados à memória.</p>
+                        <div class="article-meta">
+                            <span>Por: Maria Santos</span>
+                            <span>22/04/2023</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-img">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="article-content">
+                        <h3>Problemas comuns em fontes de alimentação</h3>
+                        <p>Identifique sinais de falha na fonte e saiba quando é hora de substituí-la.</p>
+                        <div class="article-meta">
+                            <span>Por: Carlos Oliveira</span>
+                            <span>10/03/2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechDiagnose Pro</h3>
+                    <p>Sua plataforma completa para diagnóstico e solução de problemas de hardware.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#diagnostic">Diagnóstico</a></li>
+                        <li><a href="#knowledge">Base de Conhecimento</a></li>
+                        <li><a href="#community">Comunidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Artigos Técnicos</a></li>
+                        <li><a href="#">Tutoriais em Vídeo</a></li>
+                        <li><a href="#">Fórum da Comunidade</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contato@techdiagnose.com</li>
+                        <li><i class="fas fa-phone"></i> (11) 1234-5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 TechDiagnose Pro. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de navegação do diagnóstico
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = document.querySelectorAll('.step');
+            const next1 = document.getElementById('next1');
+            const next2 = document.getElementById('next2');
+            const prev2 = document.getElementById('prev2');
+            const prev3 = document.getElementById('prev3');
+            const restart = document.getElementById('restart');
+            const optionCards = document.querySelectorAll('.option-card');
+            const diagnosisResult = document.getElementById('diagnosis-result');
+            
+            let selectedComponent = '';
+            let selectedSymptom = '';
+            
+            // Seleção de opções
+            optionCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove seleção anterior no mesmo grupo
+                    const parent = this.parentElement;
+                    const siblings = parent.querySelectorAll('.option-card');
+                    siblings.forEach(sibling => sibling.classList.remove('selected'));
+                    
+                    // Adiciona seleção atual
+                    this.classList.add('selected');
+                    
+                    // Armazena a seleção
+                    if (parent.id === 'step1-options' || this.closest('#step1')) {
+                        selectedComponent = this.getAttribute('data-value');
+                    } else if (parent.id === 'step2-options' || this.closest('#step2')) {
+                        selectedSymptom = this.getAttribute('data-value');
+                    }
+                });
+            });
+            
+            // Navegação entre passos
+            next1.addEventListener('click', function() {
+                if (selectedComponent) {
+                    steps[0].classList.remove('active');
+                    steps[1].classList.add('active');
+                } else {
+                    alert('Por favor, selecione um componente antes de continuar.');
+                }
+            });
+            
+            next2.addEventListener('click', function() {
+                if (selectedSymptom) {
+                    steps[1].classList.remove('active');
+                    steps[2].classList.add('active');
+                    generateDiagnosis();
+                } else {
+                    alert('Por favor, selecione um sintoma antes de continuar.');
+                }
+            });
+            
+            prev2.addEventListener('click', function() {
+                steps[1].classList.remove('active');
+                steps[0].classList.add('active');
+            });
+            
+            prev3.addEventListener('click', function() {
+                steps[2].classList.remove('active');
+                steps[1].classList.add('active');
+            });
+            
+            restart.addEventListener('click', function() {
+                steps[2].classList.remove('active');
+                steps[0].classList.add('active');
+                
+                // Reset selections
+                selectedComponent = '';
+                selectedSymptom = '';
+                document.querySelectorAll('.option-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+            });
+            
+            // Gerar resultado do diagnóstico
+            function generateDiagnosis() {
+                let resultHTML = '';
+                
+                // Mapeamento de problemas e soluções
+                const problems = {
+                    'cpu-no-power': {
+                        title: 'Problema: CPU não recebe energia',
+                        description: 'Seu processador pode não estar recebendo energia adequada.',
+                        solutions: [
+                            'Verifique se o cabo de alimentação da CPU está conectado corretamente na placa-mãe',
+                            'Teste a fonte de alimentação em outro sistema, se possível',
+                            'Verifique se há pinos dobrados no soquete da CPU'
+                        ]
+                    },
+                    'cpu-overheating': {
+                        title: 'Problema: Superaquecimento da CPU',
+                        description: 'Seu processador está atingindo temperaturas excessivas.',
+                        solutions: [
+                            'Verifique se o cooler está funcionando corretamente',
+                            'Aplique nova pasta térmica entre o processador e o cooler',
+                            'Limpe a poeira acumulada no dissipador de calor',
+                            'Verifique se o cooler está bem fixado ao processador'
+                        ]
+                    },
+                    'gpu-no-power': {
+                        title: 'Problema: Placa de vídeo sem energia',
+                        description: 'Sua placa de vídeo pode não estar recebendo energia suficiente.',
+                        solutions: [
+                            'Verifique se os cabos de alimentação PCIe estão conectados corretamente',
+                            'Teste a placa em outro slot PCIe, se disponível',
+                            'Verifique se a fonte tem capacidade suficiente para a placa de vídeo'
+                        ]
+                    },
+                    'ram-performance': {
+                        title: 'Problema: Desempenho baixo da memória',
+                        description: 'Sua memória RAM pode estar com problemas de configuração ou defeito.',
+                        solutions: [
+                            'Execute o Windows Memory Diagnostic para verificar erros',
+                            'Verifique se as memórias estão instaladas nos slots corretos para dual-channel',
+                            'Teste cada pente de memória individualmente para identificar possíveis defeitos',
+                            'Atualize a BIOS para a versão mais recente'
+                        ]
+                    },
+                    'storage-noise': {
+                        title: 'Problema: Ruídos no armazenamento',
+                        description: 'Seu disco rígido pode estar com problemas mecânicos.',
+                        solutions: [
+                            'Faça backup imediato de todos os dados importantes',
+                            'Execute utilitários de diagnóstico como o CrystalDiskInfo',
+                            'Considere substituir o disco rígido por um SSD'
+                        ]
+                    },
+                    'motherboard-bsod': {
+                        title: 'Problema: Tela azul relacionada à placa-mãe',
+                        description: 'Sua placa-mãe pode ter problemas de hardware ou configuração.',
+                        solutions: [
+                            'Atualize a BIOS para a versão mais recente',
+                            'Verifique se todos os componentes estão bem conectados',
+                            'Teste a fonte de alimentação para garantir que fornece energia estável',
+                            'Remova componentes não essenciais e teste o sistema mínimo'
+                        ]
+                    }
+                };
+                
+                const problemKey = `${selectedComponent}-${selectedSymptom}`;
+                const problem = problems[problemKey];
+                
+                if (problem) {
+                    resultHTML = `
+                        <div class="diagnosis-card">
+                            <h4>${problem.title}</h4>
+                            <p>${problem.description}</p>
+                            <h5>Soluções recomendadas:</h5>
+                            <ul>
+                                ${problem.solutions.map(solution => `<li>${solution}</li>`).join('')}
+                            </ul>
+                            <div class="additional-resources">
+                                <h5>Recursos adicionais:</h5>
+                                <ul>
+                                    <li><a href="#">Artigo: Como testar ${selectedComponent === 'cpu' ? 'processadores' : selectedComponent === 'gpu' ? 'placas de vídeo' : selectedComponent}</a></li>
+                                    <li><a href="#">Vídeo: Solução passo a passo</a></li>
+                                    <li><a href="#">Fórum: Discussão sobre problemas similares</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultHTML = `
+                        <div class="diagnosis-card">
+                            <h4>Diagnóstico não específico</h4>
+                            <p>Com base nas suas respostas, recomendamos as seguintes ações gerais:</p>
+                            <ul>
+                                <li>Verifique todas as conexões de energia e dados</li>
+                                <li>Atualize os drivers do componente afetado</li>
+                                <li>Execute diagnósticos de hardware específicos</li>
+                                <li>Consulte nossa base de conhecimento para mais informações</li>
+                            </ul>
+                            <div class="additional-resources">
+                                <h5>Recursos adicionais:</h5>
+                                <ul>
+                                    <li><a href="#">Base de conhecimento: ${selectedComponent}</a></li>
+                                    <li><a href="#">Fórum da comunidade</a></li>
+                                    <li><a href="#">Contatar suporte técnico</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                diagnosisResult.innerHTML = resultHTML;
+            }
+            
+            // Sistema de categorias da base de conhecimento
+            const categories = document.querySelectorAll('.category');
+            categories.forEach(category => {
+                category.addEventListener('click', function() {
+                    categories.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    // Aqui iria o código para filtrar os artigos por categoria
+                });
+            });
+        });
+    </script>
+</body>
+</html>
